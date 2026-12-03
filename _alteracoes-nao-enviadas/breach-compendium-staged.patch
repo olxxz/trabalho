@@ -1,0 +1,16 @@
+diff --git a/.gitignore b/.gitignore
+index 843e701..8ee5e3f 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -1,7 +1,7 @@
++desktop.ini
+ .DS_Store
+ Thumbs.db
+ *.swp
+ *~
+ .obsidian/
+-.vscode/
+-*.ini
+\ No newline at end of file
++.vscode/
+\ No newline at end of file

@@ -1,0 +1,9 @@
+# Segredos e dados pessoais — ficam só na máquina
+_LOCAL_NAO_ENVIAR/
+.env*
+*.db
+*.db-shm
+*.db-wal
+node_modules/
+.venv/
+desktop.ini

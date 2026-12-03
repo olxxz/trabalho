@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+/*
+  Basalto - tokens
+  Neutral concrete greys + one accent (signal orange). All-sharp corners.
+  Theme follows prefers-color-scheme.
+  z-index scale: nav 40, scroll progress 50.
+*/
+:root {
+  --bg: #ededeb;
+  --surface: #e2e2df;
+  --surface-2: #d6d6d2;
+  --ink: #141414;
+  --muted: #55554f;
+  --line: rgb(20 20 20 / 0.14);
+  --accent: #e0561f;
+  --accent-ink: #141414;
+  --scrim: rgb(14 14 14 / 0.62);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #111111;
+    --surface: #1a1a1a;
+    --surface-2: #232322;
+    --ink: #ececea;
+    --muted: #a3a39e;
+    --line: rgb(236 236 234 / 0.14);
+    --accent: #f0652c;
+    --accent-ink: #141414;
+    --scrim: rgb(8 8 8 / 0.66);
+  }
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --font-sans: var(--font-archivo);
+  --font-mono: var(--font-geist-mono);
+}
+
+html {
+  background: var(--bg);
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+/* Archivo width axis */
+.font-wide {
+  font-variation-settings: "wdth" 125;
+}
+.font-condensed {
+  font-variation-settings: "wdth" 78;
+}
+
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+/* Architectural hatch used on one bento cell */
+.hatch {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    var(--line) 0 1px,
+    transparent 1px 14px
+  );
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}

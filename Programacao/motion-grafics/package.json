@@ -1,0 +1,27 @@
+{
+  "name": "claude-showreel",
+  "version": "1.0.0",
+  "private": true,
+  "description": "15s motion graphics showreel, 100% code (Remotion + procedural soundtrack)",
+  "scripts": {
+    "audio": "node scripts/make-soundtrack.mjs",
+    "studio": "remotion studio",
+    "render": "npm run audio && remotion render Showreel out/showreel.mp4",
+    "web": "remotion ffmpeg -y -i out/showreel.mp4 -c:v libx264 -preset slow -crf 26 -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart out/showreel-web.mp4"
+  },
+  "dependencies": {
+    "@fontsource-variable/unbounded": "^5.3.0",
+    "@fontsource/instrument-serif": "^5.3.0",
+    "@fontsource/jetbrains-mono": "^5.3.0",
+    "@fontsource/space-grotesk": "^5.3.0",
+    "@fontsource/unbounded": "^5.3.0",
+    "@remotion/cli": "4.0.530",
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0",
+    "remotion": "4.0.530"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.0",
+    "typescript": "^7.0.2"
+  }
+}

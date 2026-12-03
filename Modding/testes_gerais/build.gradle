@@ -1,0 +1,125 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.148'
+}
+
+version = project.mod_version
+group = 'com.luiz.testesgerais'
+base { archivesName = project.archives_base_name }
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+// Repositórios onde procurar as dependências. Cada grupo só pode vir do repositório
+// marcado para ele (exclusiveContent), então se a dependência resolve, a origem é certa.
+def repos = [
+    'RyanHCode (Aeronautics/Offroad)': 'https://maven.ryanhcode.dev/releases',
+    'Modrinth'                       : 'https://api.modrinth.com/maven',
+    'CurseMaven'                     : 'https://www.cursemaven.com',
+    'Create'                         : 'https://maven.createmod.net',
+    'BlameJared (JEI)'               : 'https://maven.blamejared.com',
+    'ImpactDev (Cobblemon)'          : 'https://maven.impactdev.net/repository/development',
+]
+
+repositories {
+    exclusiveContent {
+        forRepository { maven { url = repos['RyanHCode (Aeronautics/Offroad)'] } }
+        filter {
+            includeGroup 'dev.eriksonn.aeronautics'
+            includeGroup 'dev.ryanhcode.offroad'
+            includeGroup 'dev.ryanhcode.sable'
+            includeGroup 'dev.ryanhcode.sable-companion'
+            includeGroup 'dev.simulated_team.simulated'
+        }
+    }
+    exclusiveContent {
+        forRepository { maven { url = repos['Create'] } }
+        filter {
+            includeGroup 'com.simibubi.create'
+        }
+    }
+    exclusiveContent {
+        forRepository { maven { url = repos['BlameJared (JEI)'] } }
+        filter { includeGroup 'mezz.jei' }
+    }
+    exclusiveContent {
+        forRepository { maven { url = repos['Modrinth'] } }
+        filter { includeGroup 'maven.modrinth' }
+    }
+}
+
+neoForge {
+    version = project.neo_version
+    runs {
+        client {
+            client()
+            // Nome do jogador no jogo de teste (servidor offline aceita qualquer nome).
+            programArguments.addAll('--username', 'Luiz')
+        }
+        server { server() }
+        // Sobe o jogo sem janela e sem EULA, só para conferir se os mods carregam.
+        gameTestServer {
+            type = 'gameTestServer'
+            gameDirectory = project.file('run-gametest')
+        }
+    }
+    mods {
+        "${mod_id}" { sourceSet sourceSets.main }
+    }
+}
+
+dependencies {
+    // Create Aeronautics e Create Offroad. Precisam de Create, Sable e Simulated para carregar.
+    implementation("dev.eriksonn.aeronautics:aeronautics-neoforge-${minecraft_version}:${aeronautics_version}") { transitive = false }
+    implementation("dev.ryanhcode.offroad:offroad-neoforge-${minecraft_version}:${offroad_version}") { transitive = false }
+    implementation("dev.simulated_team.simulated:simulated-neoforge-${minecraft_version}:${simulated_version}") { transitive = false }
+
+    // Sable: física das estruturas que se movem. Já traz dentro do jar o Rapier (motor de física),
+    // o Sable Companion e o Veil.
+    implementation("dev.ryanhcode.sable:sable-neoforge-${minecraft_version}:${sable_version}") { transitive = false }
+
+    // Create. Já traz dentro do jar o Ponder, o Flywheel e o Registrate.
+    implementation("com.simibubi.create:create-${minecraft_version}:${create_version}") { transitive = false }
+
+    // JEI (opcional para o Aeronautics): ver receitas no runClient.
+    runtimeOnly("mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}") { transitive = false }
+}
+
+processResources {
+    def props = [mod_id: project.mod_id, mod_version: project.mod_version]
+    inputs.properties props
+    filesMatching('META-INF/neoforge.mods.toml') { expand props }
+}
+
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+
+// ./gradlew verificarOrigem: baixa as dependências e diz em quais repositórios cada uma existe.
+tasks.register('verificarOrigem') {
+    group = 'verification'
+    description = 'Mostra de qual repositório Maven vem cada dependência do mod.'
+    def mods = configurations.runtimeClasspath.allDependencies.findAll { it.group && it.version && !it.group.startsWith('net.neoforged') }
+    def deps = mods.collect { [it.group, it.name, it.version] }
+    def nomes = mods.collect { it.name }
+    def jars = provider { configurations.runtimeClasspath.files.findAll { f -> nomes.any { f.name.startsWith(it) } } }
+    doLast {
+        jars.get().each { println "Baixado: ${it.name} (${(it.length() / 1024).intValue()} KB)" }
+        deps.each { g, n, v ->
+            println "\n${g}:${n}:${v}"
+            def path = "${g.replace('.', '/')}/${n}/${v}/${n}-${v}.pom"
+            repos.each { nome, url ->
+                def status
+                try {
+                    def con = new URL("${url}/${path}").openConnection()
+                    con.requestMethod = 'HEAD'
+                    con.connectTimeout = 15000
+                    con.readTimeout = 15000
+                    con.setRequestProperty('User-Agent', 'testes-gerais')
+                    int code = con.responseCode
+                    status = code == 200 ? 'TEM' : (code == 403 ? 'bloqueado (403)' : "não tem (${code})")
+                } catch (Exception e) {
+                    status = "erro: ${e.class.simpleName}"
+                }
+                println "  ${status.padRight(18)} ${nome}"
+            }
+        }
+    }
+}

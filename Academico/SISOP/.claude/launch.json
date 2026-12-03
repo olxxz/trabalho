@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "sisop-site",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["C:/Users/2699/AppData/Local/Temp/claude/92e506bc181a577d/159ae40b-20a2-437f-ae4f-4b9f3fbacfb1/scratchpad/serve.mjs", "C:/Users/2699/Desktop/Workspace/Academico/SISOP/site", "5577"],
+      "port": 5577
+    }
+  ]
+}

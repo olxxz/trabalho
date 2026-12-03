@@ -1,0 +1,402 @@
+From 557580b0c9baff33e14a13a6d3fd8a8eb03709df Mon Sep 17 00:00:00 2001
+From: Luiz Adolfo Frederico <2699@al.es.gov.br>
+Date: Wed, 2 Dec 2026 16:22:42 -0300
+Subject: [PATCH] Corrige npm i no Windows bloqueando build nativo do
+ better-sqlite3
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+O better-sqlite3 13.x traz binários prontos e marca gypfile: false, mas
+ainda inclui binding.gyp. Ao instalar a partir do package-lock.json, o npm
+ignora essa marcação e roda node-gyp rebuild, que falha sem Python/MSVC.
+allowScripts.better-sqlite3=false faz o npm usar o binário incluído.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ package-lock.json | 47 +++--------------------------------------------
+ package.json      |  3 +++
+ 2 files changed, 6 insertions(+), 44 deletions(-)
+
+diff --git a/package-lock.json b/package-lock.json
+index af77d25..5f89a7a 100644
+--- a/package-lock.json
++++ b/package-lock.json
+@@ -293,7 +293,6 @@
+       "version": "1.11.3",
+       "resolved": "https://registry.npmjs.org/@emnapi/runtime/-/runtime-1.11.3.tgz",
+       "integrity": "sha512-Xz4Tpyki7XyrpbUK1jR1AhdAdaXyhhY4lZ3neLodmhpuWfy2PAQN5B46sAiU4liOXGLkHypn/qU+jvfWSCYYLA==",
+-      "dev": true,
+       "license": "MIT",
+       "optional": true,
+       "dependencies": {
+@@ -1452,7 +1451,6 @@
+       "cpu": [
+         "arm64"
+       ],
+-      "dev": true,
+       "license": "Apache-2.0",
+       "optional": true,
+       "os": [
+@@ -1475,7 +1473,6 @@
+       "cpu": [
+         "x64"
+       ],
+-      "dev": true,
+       "license": "Apache-2.0",
+       "optional": true,
+       "os": [
+@@ -1495,7 +1492,6 @@
+       "version": "0.35.6",
+       "resolved": "https://registry.npmjs.org/@img/sharp-freebsd-wasm32/-/sharp-freebsd-wasm32-0.35.6.tgz",
+       "integrity": "sha512-LJKJXPzEEodPm/sxojGM3Hyw+ZRLEyiGWb7kbFSKp45Myu5z6Nz8AtXvPxRPYLqrovf57fVx2vMJjp8QpyK1kw==",
+-      "dev": true,
+       "license": "Apache-2.0",
+       "optional": true,
+       "os": [
+@@ -1518,7 +1514,6 @@
+       "cpu": [
+         "arm64"
+       ],
+-      "dev": true,
+       "license": "LGPL-3.0-or-later",
+       "optional": true,
+       "os": [
+@@ -1535,7 +1530,6 @@
+       "cpu": [
+         "x64"
+       ],
+-      "dev": true,
+       "license": "LGPL-3.0-or-later",
+       "optional": true,
+       "os": [
+@@ -1552,7 +1546,6 @@
+       "cpu": [
+         "arm"
+       ],
+-      "dev": true,
+       "license": "LGPL-3.0-or-later",
+       "optional": true,
+       "os": [
+@@ -1569,7 +1562,6 @@
+       "cpu": [
+         "arm64"
+       ],
+-      "dev": true,
+       "license": "LGPL-3.0-or-later",
+       "optional": true,
+       "os": [
+@@ -1586,7 +1578,6 @@
+       "cpu": [
+         "ppc64"
+       ],
+-      "dev": true,
+       "license": "LGPL-3.0-or-later",
+       "optional": true,
+       "os": [
+@@ -1603,7 +1594,6 @@
+       "cpu": [
+         "riscv64"
+       ],
+-      "dev": true,
+       "license": "LGPL-3.0-or-later",
+       "optional": true,
+       "os": [
+@@ -1620,7 +1610,6 @@
+       "cpu": [
+         "s390x"
+       ],
+-      "dev": true,
+       "license": "LGPL-3.0-or-later",
+       "optional": true,
+       "os": [
+@@ -1637,7 +1626,6 @@
+       "cpu": [
+         "x64"
+       ],
+-      "dev": true,
+       "license": "LGPL-3.0-or-later",
+       "optional": true,
+       "os": [
+@@ -1654,7 +1642,6 @@
+       "cpu": [
+         "arm64"
+       ],
+-      "dev": true,
+       "license": "LGPL-3.0-or-later",
+       "optional": true,
+       "os": [
+@@ -1671,7 +1658,6 @@
+       "cpu": [
+         "x64"
+       ],
+-      "dev": true,
+       "license": "LGPL-3.0-or-later",
+       "optional": true,
+       "os": [
+@@ -1688,7 +1674,6 @@
+       "cpu": [
+         "arm"
+       ],
+-      "dev": true,
+       "license": "Apache-2.0",
+       "optional": true,
+       "os": [
+@@ -1711,7 +1696,6 @@
+       "cpu": [
+         "arm64"
+       ],
+-      "dev": true,
+       "license": "Apache-2.0",
+       "optional": true,
+       "os": [
+@@ -1734,7 +1718,6 @@
+       "cpu": [
+         "ppc64"
+       ],
+-      "dev": true,
+       "license": "Apache-2.0",
+       "optional": true,
+       "os": [
+@@ -1757,7 +1740,6 @@
+       "cpu": [
+         "riscv64"
+       ],
+-      "dev": true,
+       "license": "Apache-2.0",
+       "optional": true,
+       "os": [
+@@ -1780,7 +1762,6 @@
+       "cpu": [
+         "s390x"
+       ],
+-      "dev": true,
+       "license": "Apache-2.0",
+       "optional": true,
+       "os": [
+@@ -1803,7 +1784,6 @@
+       "cpu": [
+         "x64"
+       ],
+-      "dev": true,
+       "license": "Apache-2.0",
+       "optional": true,
+       "os": [
+@@ -1826,7 +1806,6 @@
+       "cpu": [
+         "arm64"
+       ],
+-      "dev": true,
+       "license": "Apache-2.0",
+       "optional": true,
+       "os": [
+@@ -1849,7 +1828,6 @@
+       "cpu": [
+         "x64"
+       ],
+-      "dev": true,
+       "license": "Apache-2.0",
+       "optional": true,
+       "os": [
+@@ -1869,7 +1847,6 @@
+       "version": "0.35.6",
+       "resolved": "https://registry.npmjs.org/@img/sharp-wasm32/-/sharp-wasm32-0.35.6.tgz",
+       "integrity": "sha512-rHnklXQRJbyqcbSXK6mKSep9M9XM70xtiYQfwmlgzlWDgXutzvDXRL8Si2lYleuypW1VENqZoupsiKJEaS0kjg==",
+-      "dev": true,
+       "license": "Apache-2.0 AND LGPL-3.0-or-later AND MIT",
+       "optional": true,
+       "dependencies": {
+@@ -1889,7 +1866,6 @@
+       "cpu": [
+         "wasm32"
+       ],
+-      "dev": true,
+       "license": "Apache-2.0",
+       "optional": true,
+       "dependencies": {
+@@ -1909,7 +1885,6 @@
+       "cpu": [
+         "arm64"
+       ],
+-      "dev": true,
+       "license": "Apache-2.0 AND LGPL-3.0-or-later",
+       "optional": true,
+       "os": [
+@@ -1929,7 +1904,6 @@
+       "cpu": [
+         "ia32"
+       ],
+-      "dev": true,
+       "license": "Apache-2.0 AND LGPL-3.0-or-later",
+       "optional": true,
+       "os": [
+@@ -1949,7 +1923,6 @@
+       "cpu": [
+         "x64"
+       ],
+-      "dev": true,
+       "license": "Apache-2.0 AND LGPL-3.0-or-later",
+       "optional": true,
+       "os": [
+@@ -2426,7 +2399,6 @@
+       "version": "2.6.0",
+       "resolved": "https://registry.npmjs.org/@parcel/watcher/-/watcher-2.6.0.tgz",
+       "integrity": "sha512-7FNeNl8NCE7aINx7WXiKQrPYZWC/hvrTsmk6zmxbI7LTXE7hVek/n8AfVgpe2y82zl3w0HvCHN0bVKMBoJcC0w==",
+-      "dev": true,
+       "hasInstallScript": true,
+       "license": "MIT",
+       "optional": true,
+@@ -2465,7 +2437,6 @@
+       "cpu": [
+         "arm64"
+       ],
+-      "dev": true,
+       "license": "MIT",
+       "optional": true,
+       "os": [
+@@ -2486,7 +2457,6 @@
+       "cpu": [
+         "arm64"
+       ],
+-      "dev": true,
+       "license": "MIT",
+       "optional": true,
+       "os": [
+@@ -2507,7 +2477,6 @@
+       "cpu": [
+         "x64"
+       ],
+-      "dev": true,
+       "license": "MIT",
+       "optional": true,
+       "os": [
+@@ -2528,7 +2497,6 @@
+       "cpu": [
+         "x64"
+       ],
+-      "dev": true,
+       "license": "MIT",
+       "optional": true,
+       "os": [
+@@ -2549,7 +2517,6 @@
+       "cpu": [
+         "arm"
+       ],
+-      "dev": true,
+       "license": "MIT",
+       "optional": true,
+       "os": [
+@@ -2570,7 +2537,6 @@
+       "cpu": [
+         "arm"
+       ],
+-      "dev": true,
+       "license": "MIT",
+       "optional": true,
+       "os": [
+@@ -2591,7 +2557,6 @@
+       "cpu": [
+         "arm64"
+       ],
+-      "dev": true,
+       "license": "MIT",
+       "optional": true,
+       "os": [
+@@ -2612,7 +2577,6 @@
+       "cpu": [
+         "arm64"
+       ],
+-      "dev": true,
+       "license": "MIT",
+       "optional": true,
+       "os": [
+@@ -2633,7 +2597,6 @@
+       "cpu": [
+         "x64"
+       ],
+-      "dev": true,
+       "license": "MIT",
+       "optional": true,
+       "os": [
+@@ -2654,7 +2617,6 @@
+       "cpu": [
+         "x64"
+       ],
+-      "dev": true,
+       "license": "MIT",
+       "optional": true,
+       "os": [
+@@ -2675,7 +2637,6 @@
+       "cpu": [
+         "arm64"
+       ],
+-      "dev": true,
+       "license": "MIT",
+       "optional": true,
+       "os": [
+@@ -2696,7 +2657,6 @@
+       "cpu": [
+         "x64"
+       ],
+-      "dev": true,
+       "license": "MIT",
+       "optional": true,
+       "os": [
+@@ -2714,7 +2674,6 @@
+       "version": "7.1.1",
+       "resolved": "https://registry.npmjs.org/node-addon-api/-/node-addon-api-7.1.1.tgz",
+       "integrity": "sha512-5m3bsyrjFWE1xf7nz7YXdN4udnVtXK6/Yfgn5qnahL6bCkf2yKt4k3nuTKAtT4r3IG8JNR2ncsIMdZuAzJjHQQ==",
+-      "dev": true,
+       "license": "MIT",
+       "optional": true
+     },
+@@ -2722,7 +2681,6 @@
+       "version": "4.0.7",
+       "resolved": "https://registry.npmjs.org/picomatch/-/picomatch-4.0.7.tgz",
+       "integrity": "sha512-qcJu88Q2IWqJsDD529JKMdwGm/dvInW4HvQnRwiH9JtihJvzGOscDtHE3x1pBKeUOTysQ8kVmLnJ2kJu7yhcGA==",
+-      "dev": true,
+       "license": "MIT",
+       "optional": true,
+       "engines": {
+@@ -4826,6 +4784,7 @@
+       "version": "13.2.0",
+       "resolved": "https://registry.npmjs.org/better-sqlite3/-/better-sqlite3-13.2.0.tgz",
+       "integrity": "sha512-Z8Q/9x/uNyKxA1v4FNodyItRVRw1TeKBrmj32JhxhR0ceNcBY+wMobt/Bv7M7TzwPAXjnZRtNaEsATnUZSKWZQ==",
++      "hasInstallScript": true,
+       "license": "MIT",
+       "dependencies": {
+         "node-addon-api": "^8.0.0"
+@@ -7491,7 +7450,7 @@
+       "version": "2.1.1",
+       "resolved": "https://registry.npmjs.org/is-extglob/-/is-extglob-2.1.1.tgz",
+       "integrity": "sha512-SbKbANkN603Vi4jEZv49LeVJMn4yGwsbzZworEoyEiutsN3nJYdbO36zfhGJ6QEDpOZIFkDtnq5JRxmvl3jsoQ==",
+-      "dev": true,
++      "devOptional": true,
+       "license": "MIT",
+       "engines": {
+         "node": ">=0.10.0"
+@@ -7537,7 +7496,7 @@
+       "version": "4.0.3",
+       "resolved": "https://registry.npmjs.org/is-glob/-/is-glob-4.0.3.tgz",
+       "integrity": "sha512-xelSayHH36ZgE7ZWhli7pW34hNbNl8Ojv5KVmkJD4hBdD3th8Tfk9vYasLM+mXWOZhFkgZfxhLSnrwRr4elSSg==",
+-      "dev": true,
++      "devOptional": true,
+       "license": "MIT",
+       "dependencies": {
+         "is-extglob": "^2.1.1"
+diff --git a/package.json b/package.json
+index 1a0757f..fd75ad4 100644
+--- a/package.json
++++ b/package.json
+@@ -48,5 +48,8 @@
+     "sharp": "0.35.6",
+     "typescript": "6.0.3",
+     "vitest": "5.1.2"
++  },
++  "allowScripts": {
++    "better-sqlite3": false
+   }
+ }
+-- 
+2.56.1.windows.1
+

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fichário SISOP</title>
+  <meta name="description" content="Site de estudo de Sistemas Operacionais para a 2ª prova: usuários e permissões, discos e partições, filesystems e processos.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Fraunces:opsz,wght,SOFT,WONK@9..144,400..800,0..100,0..1&family=JetBrains+Mono:wght@400;600&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    try { var t = localStorage.getItem('sisop-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#/inicio" aria-label="Início">
+      <span class="brand-logo">/dev</span>
+      <span class="t">Fichário SISOP <small>prova 2</small></span>
+    </a>
+    <div class="top-spacer"></div>
+    <div class="progress-pill" title="Seções marcadas como entendidas">
+      <span id="prog-txt">0%</span>
+      <span class="bar"><i id="prog-bar"></i></span>
+    </div>
+    <div class="pomo" id="pomo" title="Pomodoro: 25 min de foco, 5 de pausa">
+      <span class="mode" id="pomo-mode">foco</span>
+      <span class="time" id="pomo-time">25:00</span>
+      <button id="pomo-toggle" aria-label="Iniciar ou pausar pomodoro">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+      </button>
+      <button class="ghost" id="pomo-reset" aria-label="Reiniciar pomodoro">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+      </button>
+    </div>
+    <button class="icon-btn" id="focus-btn" aria-pressed="false" title="Modo foco: esconde distrações e destaca a seção atual">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/></svg>
+      <span>Foco</span>
+    </button>
+    <button class="icon-btn" id="text-btn" title="Aumentar o texto" aria-label="Aumentar o texto">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></svg>
+    </button>
+    <button class="icon-btn" id="theme-btn" title="Alternar caderno / lousa" aria-label="Alternar tema claro e escuro">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+  </header>
+
+  <div class="binder">
+    <main class="sheet" id="sheet" tabindex="-1"></main>
+    <nav class="tabs" id="tabs" aria-label="Tópicos"></nav>
+  </div>
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Tópicos"></nav>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/core.js"></script>
+  <script src="js/pages/home.js"></script>
+  <script src="js/pages/t7.js"></script>
+  <script src="js/pages/t8.js"></script>
+  <script src="js/pages/t9.js"></script>
+  <script src="js/pages/tp.js"></script>
+  <script src="js/pages/revisao.js"></script>
+  <script src="js/pages/cola.js"></script>
+  <script src="js/quiz-data.js"></script>
+  <script src="js/pages/atividades.js"></script>
+  <script src="js/widgets.js"></script>
+  <script src="js/shell.js"></script>
+  <script src="js/hdd3d.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<style>
+@font-face { font-family: Fraunces; src: url(node_modules/@fontsource-variable/fraunces/files/fraunces-latin-standard-normal.woff2) format('woff2'); font-weight: 100 900; }
+@font-face { font-family: Atkinson; src: url(node_modules/@fontsource/atkinson-hyperlegible/files/atkinson-hyperlegible-latin-400-normal.woff2); font-weight: 400; }
+@font-face { font-family: Atkinson; src: url(node_modules/@fontsource/atkinson-hyperlegible/files/atkinson-hyperlegible-latin-700-normal.woff2); font-weight: 700; }
+@font-face { font-family: JBM; src: url(node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff2); font-weight: 400; }
+@font-face { font-family: JBM; src: url(node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-600-normal.woff2); font-weight: 600; }
+@font-face { font-family: Kalam; src: url(node_modules/@fontsource/kalam/files/kalam-latin-400-normal.woff2); font-weight: 400; }
+@font-face { font-family: Kalam; src: url(node_modules/@fontsource/kalam/files/kalam-latin-700-normal.woff2); font-weight: 700; }
+:root { --paper:#f5efe2; --sheet:#fffdf7; --ink:#24211b; --soft:#5d574b; --faint:#9a9282; --rule:#d9cfba; --red:#c43d2b; --blue:#2a4bb0; --hl:rgba(255,222,74,.62); --c:#9c5b2e; --ok:#2f8a4c; --bad:#c43d2b; --term:#14201a; --termink:#b9f3c4; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1920px; height: 1080px; overflow: hidden; }
+body { background: var(--paper); background-image: radial-gradient(rgba(70,55,30,.16) 1.6px, transparent 1.7px); background-size: 34px 34px; color: var(--ink); font-family: Atkinson, sans-serif; font-size: 40px; line-height: 1.38; position: relative; }
+body::before { content: ""; position: absolute; left: 118px; top: 0; bottom: 0; width: 3px; background: rgba(196,61,43,.35); }
+.top { position: absolute; top: 34px; left: 160px; right: 90px; display: flex; justify-content: space-between; align-items: center; font-family: JBM; font-size: 22px; letter-spacing: .08em; text-transform: uppercase; color: var(--soft); }
+.top .k { display: flex; align-items: center; gap: 14px; color: var(--c); font-weight: 600; }
+.top .k::before { content: ""; width: 40px; height: 3px; background: currentColor; }
+.track { position: absolute; left: 0; right: 0; bottom: 0; height: 10px; background: rgba(0,0,0,.07); }
+.track i { position: absolute; top: 0; bottom: 0; width: 3px; background: var(--paper); }
+.main { position: absolute; top: 96px; left: 160px; right: 110px; bottom: 54px; display: flex; flex-direction: column; justify-content: center; }
+h1 { font-family: Fraunces; font-weight: 700; font-size: 74px; line-height: 1.08; letter-spacing: -.01em; }
+h2 { font-family: Fraunces; font-weight: 650; font-size: 62px; line-height: 1.1; margin-bottom: 34px; display: flex; align-items: center; gap: 26px; }
+h2 .stamp { font-family: JBM; font-weight: 600; font-size: 22px; letter-spacing: .1em; text-transform: uppercase; color: var(--red); border: 3px solid var(--red); padding: 6px 14px; border-radius: 8px; transform: rotate(-4deg); opacity: .9; }
+b { font-weight: 700; background: linear-gradient(transparent 58%, var(--hl) 58%, var(--hl) 92%, transparent 92%); padding: 0 2px; }
+code { font-family: JBM; font-size: .86em; background: rgba(36,33,27,.08); padding: 1px 10px; border-radius: 8px; }
+i.em { font-style: italic; }
+kbd { font-family: JBM; font-size: .8em; font-weight: 600; background: var(--sheet); border: 2px solid var(--ink); border-bottom-width: 5px; border-radius: 9px; padding: 0 10px; margin: 0 2px; }
+.pen { font-family: Kalam; color: var(--red); }
+
+/* capa */
+.cover { align-items: flex-start; }
+.cover .num { font-family: Fraunces; font-weight: 800; font-size: 300px; line-height: .8; color: var(--c); opacity: .18; position: absolute; right: 40px; bottom: 20px; }
+.cover .kick { font-family: JBM; font-size: 28px; letter-spacing: .1em; text-transform: uppercase; color: var(--c); margin-bottom: 28px; font-weight: 600; }
+.cover h1 { font-size: 118px; max-width: 1400px; }
+.cover p { font-size: 44px; color: var(--soft); margin-top: 34px; max-width: 1350px; }
+.cover .pen { font-size: 46px; margin-top: 40px; }
+
+/* capítulo */
+.chap { align-items: flex-start; }
+.chap .n { font-family: JBM; font-size: 30px; color: var(--c); font-weight: 600; letter-spacing: .1em; margin-bottom: 20px; }
+.chap h1 { font-size: 104px; }
+.chap .bar { width: 220px; height: 10px; background: var(--c); border-radius: 5px; margin: 40px 0 34px; }
+.chap p { font-size: 42px; color: var(--soft); max-width: 1400px; }
+
+/* tópicos */
+ul.bl { list-style: none; display: flex; flex-direction: column; gap: 22px; }
+ul.bl li { position: relative; padding: 14px 26px 14px 64px; border-radius: 14px; transition: none; }
+ul.bl li::before { content: ""; position: absolute; left: 24px; top: 34px; width: 16px; height: 16px; border-radius: 50%; background: var(--c); }
+ul.bl li.old { color: var(--soft); }
+ul.bl li.old b { background: none; font-weight: 700; color: var(--ink); }
+ul.bl li.old::before { background: var(--faint); }
+ul.bl li.cur { background: var(--sheet); box-shadow: 0 2px 0 rgba(0,0,0,.04), 0 10px 26px -12px rgba(60,40,10,.35); border-left: 8px solid var(--c); padding-left: 56px; }
+ul.bl li.cur::before { left: 18px; }
+ul.bl.small { gap: 14px; font-size: 36px; }
+ul.bl.small li { padding-top: 10px; padding-bottom: 10px; }
+ul.bl.small li::before { top: 28px; }
+
+/* caixas */
+.box { background: var(--sheet); border-radius: 18px; padding: 40px 48px; border: 3px solid var(--c); box-shadow: 8px 8px 0 var(--ink); font-size: 44px; max-width: 1500px; }
+.box .lbl { font-family: JBM; font-size: 24px; letter-spacing: .1em; text-transform: uppercase; font-weight: 600; margin-bottom: 14px; color: var(--c); }
+.box.warn { border-color: var(--red); } .box.warn .lbl { color: var(--red); }
+.box.eli5 { border-color: var(--blue); } .box.eli5 .lbl { color: var(--blue); }
+.box.tip { border-color: var(--ok); } .box.tip .lbl { color: var(--ok); }
+.box p + p { margin-top: 20px; }
+.box ol.two { columns: 2; column-gap: 60px; padding-left: 1.3em; font-size: 38px; } .box ol.two li { margin-bottom: 10px; break-inside: avoid; }
+.box.wide { max-width: none; }
+
+/* linha do tempo */
+.tl { display: flex; align-items: flex-start; position: relative; margin: 10px 0 46px; }
+.tl::before { content: ""; position: absolute; left: 0; right: 0; top: 33px; height: 4px; background: var(--rule); }
+.tl .ev { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 12px; position: relative; color: var(--faint); font-size: 25px; text-align: center; line-height: 1.15; padding: 0 6px; }
+.tl .ev .y { font-family: JBM; font-weight: 600; font-size: 25px; background: var(--paper); border: 3px solid var(--rule); border-radius: 99px; padding: 14px 16px; color: var(--faint); }
+.tl .ev.seen { color: var(--soft); }
+.tl .ev.seen .y { border-color: var(--c); color: var(--ink); background: var(--sheet); }
+.tl .ev.on { color: var(--ink); font-weight: 700; }
+.tl .ev.on .y { background: var(--c); color: #fff; border-color: var(--c); transform: scale(1.18); }
+.tcard { border-left: 12px solid var(--c); background: var(--sheet); border-radius: 0 18px 18px 0; padding: 34px 46px; min-height: 330px; box-shadow: 0 10px 26px -14px rgba(60,40,10,.4); }
+.tcard .yr { font-family: Fraunces; font-weight: 800; font-size: 96px; line-height: 1; color: var(--c); }
+.tcard h3 { font-family: Fraunces; font-size: 54px; font-weight: 650; margin: 10px 0 12px; }
+.tcard p { font-size: 40px; color: var(--soft); }
+
+/* tabela */
+table { border-collapse: separate; border-spacing: 0; width: 100%; font-size: 38px; background: var(--sheet); border-radius: 16px; overflow: hidden; box-shadow: 0 10px 26px -14px rgba(60,40,10,.4); }
+th { background: var(--c); color: #fff; text-align: left; padding: 18px 28px; font-family: Fraunces; font-weight: 650; font-size: 40px; }
+td { padding: 18px 28px; border-top: 2px solid var(--rule); vertical-align: top; }
+td:first-child { font-family: JBM; font-weight: 600; white-space: nowrap; color: var(--c); width: 1%; }
+tr.hide td { color: transparent; } tr.hide td * { visibility: hidden; }
+tr.cur td { background: rgba(255,222,74,.18); }
+
+/* cartões */
+.cards { display: grid; gap: 30px; grid-template-columns: repeat(var(--n, 4), 1fr); }
+.card { background: var(--sheet); border-radius: 18px; padding: 34px 32px; border-top: 12px solid var(--c); box-shadow: 0 10px 26px -14px rgba(60,40,10,.45); min-height: 330px; }
+.card .big { font-family: Fraunces; font-weight: 800; font-size: 92px; line-height: 1; color: var(--c); }
+.card h4 { font-family: Fraunces; font-weight: 650; font-size: 46px; margin: 12px 0 10px; line-height: 1.1; }
+.card p { font-size: 34px; color: var(--soft); line-height: 1.3; }
+.card.hide { visibility: hidden; }
+.card.dim { opacity: .55; }
+
+/* terminal */
+.term { background: var(--term); color: var(--termink); border-radius: 18px; font-family: JBM; font-size: 36px; line-height: 1.5; box-shadow: 10px 10px 0 var(--ink); overflow: hidden; }
+.term .bar { background: #213028; padding: 14px 22px; display: flex; gap: 12px; align-items: center; }
+.term .bar i { width: 18px; height: 18px; border-radius: 50%; background: #e25c4b; } .term .bar i:nth-child(2) { background: #e8b23a; } .term .bar i:nth-child(3) { background: #4fb867; }
+.term .bar span { margin-left: 16px; font-size: 22px; color: #86a493; }
+.term pre { padding: 28px 36px; font-family: inherit; white-space: pre-wrap; min-height: 300px; }
+.term .ps { color: #ffd479; } .term .cm { color: #7f9c8c; font-style: italic; } .term .cur { background: var(--termink); color: var(--term); }
+.cap { margin-top: 36px; font-size: 40px; }
+
+/* quiz */
+.qtag { font-family: JBM; font-weight: 600; font-size: 26px; letter-spacing: .1em; text-transform: uppercase; color: var(--red); margin-bottom: 18px; }
+.qq { font-family: Fraunces; font-size: 58px; font-weight: 600; line-height: 1.18; margin-bottom: 40px; max-width: 1500px; }
+.opts { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+.opt { background: var(--sheet); border: 3px solid var(--rule); border-radius: 16px; padding: 22px 28px; font-size: 36px; display: flex; gap: 20px; align-items: center; line-height: 1.25; }
+.opt .L { font-family: JBM; font-weight: 600; width: 58px; height: 58px; flex: none; border-radius: 50%; display: grid; place-items: center; background: var(--paper); border: 3px solid var(--rule); font-size: 28px; }
+.opt.right { border-color: var(--ok); background: #e6f4ea; } .opt.right .L { background: var(--ok); color: #fff; border-color: var(--ok); }
+.opt.wrong { opacity: .4; }
+.cd { position: absolute; right: 110px; top: 110px; width: 150px; height: 150px; }
+.cd .num { position: absolute; inset: 0; display: grid; place-items: center; font-family: Fraunces; font-weight: 800; font-size: 76px; color: var(--red); }
+.cd .t { position: absolute; left: 0; right: 0; bottom: -44px; text-align: center; font-family: Kalam; color: var(--red); font-size: 32px; }
+.expl { margin-top: 34px; font-size: 38px; background: var(--sheet); border-left: 10px solid var(--ok); padding: 18px 28px; border-radius: 0 14px 14px 0; }
+
+/* rosca */
+.share { display: flex; gap: 90px; align-items: center; }
+.share .legend { display: flex; flex-direction: column; gap: 28px; font-size: 42px; }
+.share .legend div { display: flex; gap: 22px; align-items: center; }
+.share .legend i { width: 44px; height: 44px; border-radius: 10px; flex: none; }
+.share .legend .pct { font-family: Fraunces; font-weight: 800; font-size: 64px; width: 170px; }
+
+/* pessoas */
+.ppl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+.vs { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+.vs .col { background: var(--sheet); border-radius: 18px; padding: 30px 38px; box-shadow: 0 10px 26px -14px rgba(60,40,10,.45); border-top: 12px solid var(--c); }
+.vs .col h3 { font-family: Fraunces; font-size: 52px; margin-bottom: 18px; }
+.vs .col.b { border-top-color: var(--blue); }
+.vs ul { list-style: none; display: flex; flex-direction: column; gap: 14px; font-size: 36px; }
+.vs li::before { content: "→ "; color: var(--faint); }
+.vs li.hide { visibility: hidden; }
+</style></head>
+<body><div id="root"></div>
+<script>
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+function chrome(G) {
+  return `<div class="top"><span class="k">${G.kicker}</span><span>${G.section || ''}</span></div>
+  <div class="track">${(G.marks || []).map(m => `<i style="left:${(m * 100).toFixed(3)}%"></i>`).join('')}</div>`;
+}
+const R = {
+  cover: (s) => `<div class="main cover"><div class="kick">${s.kick}</div><h1>${s.title}</h1><p>${s.sub || ''}</p>${s.pen ? `<p class="pen">${s.pen}</p>` : ''}<div class="num">${s.num || ''}</div></div>`,
+  chapter: (s) => `<div class="main chap"><div class="n">PARTE ${s.n}</div><h1>${s.title}</h1><div class="bar"></div><p>${s.sub || ''}</p></div>`,
+  bullets: (s, k) => `<div class="main"><h2>${s.title}${s.stamp ? `<span class="stamp">${s.stamp}</span>` : ''}</h2><ul class="bl ${s.small ? 'small' : ''}">${s.items.slice(0, k).map((t, i) => `<li class="${i === k - 1 ? 'cur' : 'old'}">${t}</li>`).join('')}</ul></div>`,
+  box: (s) => `<div class="main">${s.title ? `<h2>${s.title}</h2>` : ''}<div class="box ${s.kind} ${s.wide ? 'wide' : ''}"><div class="lbl">${s.label}</div>${s.body.map(p => `<p>${p}</p>`).join('')}</div></div>`,
+  timeline: (s, k) => { const i = Math.max(0, k - 1), e = s.events[i]; return `<div class="main"><h2>${s.title}</h2><div class="tl">${s.events.map((x, j) => `<div class="ev ${j < k ? 'seen' : ''} ${j === i ? 'on' : ''}"><span class="y">${x[0]}</span><span>${j < k ? x[1] : ''}</span></div>`).join('')}</div><div class="tcard"><div class="yr">${e[0]}</div><h3>${e[1]}</h3><p>${e[2]}</p></div></div>`; },
+  table: (s, k) => `<div class="main"><h2>${s.title}${s.stamp ? `<span class="stamp">${s.stamp}</span>` : ''}</h2><table><tr>${s.head.map(h => `<th>${h}</th>`).join('')}</tr>${s.rows.map((r, j) => `<tr class="${j >= k ? 'hide' : ''} ${j === k - 1 ? 'cur' : ''}">${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</table>${s.foot && k > s.rows.length ? `<p class="cap">${s.foot}</p>` : ''}</div>`,
+  cards: (s, k) => `<div class="main"><h2>${s.title}${s.stamp ? `<span class="stamp">${s.stamp}</span>` : ''}</h2><div class="cards" style="--n:${s.cols || s.cards.length}">${s.cards.map((c, j) => `<div class="card ${j >= k ? 'hide' : ''} ${j < k - 1 && k < s.cards.length ? "dim" : ""}" style="${c[3] ? `border-top-color:${c[3]}` : ''}">${c[0] ? `<div class="big" style="${c[3] ? `color:${c[3]}` : ''}">${c[0]}</div>` : ''}<h4>${c[1]}</h4><p>${c[2]}</p></div>`).join('')}</div>${s.foot && k > s.cards.length ? `<p class="cap">${s.foot}</p>` : ''}</div>`,
+  term: (s, k, extra) => { const txt = extra.typed; return `<div class="main"><h2>${s.title}</h2><div class="term"><div class="bar"><i></i><i></i><i></i><span>${s.bar || 'bash'}</span></div><pre>${txt}${extra.cursor ? '<span class="cur"> </span>' : ''}</pre></div>${extra.cap ? `<p class="cap">${s.cap}</p>` : ''}</div>`; },
+  quiz: (s, k, extra) => `<div class="main"><div class="qtag">Pergunta de prova ${s.n ? '· ' + s.n : ''}</div><div class="qq">${s.q}</div><div class="opts">${s.o.map((o, j) => `<div class="opt ${extra.reveal ? (j === s.a ? 'right' : 'wrong') : ''}"><span class="L">${'ABCD'[j]}</span><span>${o}</span></div>`).join('')}</div>${extra.reveal ? `<div class="expl">${s.e}</div>` : ''}</div>${extra.count ? `<div class="cd"><svg viewBox="0 0 150 150" width="150" height="150"><circle cx="75" cy="75" r="66" fill="#fffdf7" stroke="#d9cfba" stroke-width="10"/><circle cx="75" cy="75" r="66" fill="none" stroke="#c43d2b" stroke-width="10" stroke-dasharray="${(414.7 * extra.count / extra.of).toFixed(1)} 999" transform="rotate(-90 75 75)" stroke-linecap="round"/></svg><div class="num">${extra.count}</div><div class="t">pense…</div></div>` : ''}`,
+  share: (s, k) => { const parts = s.parts; let a0 = -90; const R0 = 210, r0 = 120, cx = 260, cy = 260; const tot = 100; const arcs = parts.map((p, j) => { const a1 = a0 + p[1] / tot * 360; const big = (a1 - a0) > 180 ? 1 : 0; const P = (a, r) => [cx + r * Math.cos(a * Math.PI / 180), cy + r * Math.sin(a * Math.PI / 180)]; const [x1, y1] = P(a0, R0), [x2, y2] = P(a1, R0), [x3, y3] = P(a1, r0), [x4, y4] = P(a0, r0); const d = `M${x1} ${y1} A${R0} ${R0} 0 ${big} 1 ${x2} ${y2} L${x3} ${y3} A${r0} ${r0} 0 ${big} 0 ${x4} ${y4} Z`; a0 = a1; return j < k ? `<path d="${d}" fill="${p[2]}"/>` : ''; }).join(''); return `<div class="main"><h2>${s.title}${s.stamp ? `<span class="stamp">${s.stamp}</span>` : ''}</h2><div class="share"><svg width="520" height="520" viewBox="0 0 520 520"><circle cx="260" cy="260" r="165" fill="none" stroke="#e8dfcc" stroke-width="90"/>${arcs}</svg><div class="legend">${parts.map((p, j) => `<div style="${j < k ? '' : 'visibility:hidden'}"><i style="background:${p[2]}"></i><span class="pct">${p[1]}%</span><span>${p[0]}</span></div>`).join('')}${s.foot && k > parts.length ? `<p class="cap" style="margin-top:20px">${s.foot}</p>` : ''}</div></div></div>`; },
+  vs: (s, k) => { let n = 0; const col = (c, cls) => `<div class="col ${cls}"><h3>${c[0]}</h3><ul>${c[1].map(t => `<li class="${n++ >= k ? 'hide' : ''}">${t}</li>`).join('')}</ul></div>`; return `<div class="main"><h2>${s.title}</h2><div class="vs">${col(s.a, '')}${col(s.b, 'b')}</div>${s.foot && k > s.a[1].length + s.b[1].length ? `<p class="cap">${s.foot}</p>` : ''}</div>`; }
+};
+window.show = (G, s, k, extra) => {
+  document.documentElement.style.setProperty('--c', G.color);
+  document.getElementById('root').innerHTML = R[s.type](s, k, extra || {}) + chrome(G);
+  return document.fonts.ready.then(() => true);
+};
+window.fits = () => { const m = document.querySelector('.main'); return m ? m.scrollHeight <= m.clientHeight + 2 : true; };
+</script></body></html>
